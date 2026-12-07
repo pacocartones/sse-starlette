@@ -48,6 +48,8 @@ def test_server_sent_event_id_without_nul():
     """A client ignores an id field that contains NUL (WHATWG HTML 9.2.6)."""
     event = ServerSentEvent("foo", id="a\0b")
     assert event.encode() == b"id: ab\r\ndata: foo\r\n\r\n"
+    event = ServerSentEvent("foo", id="a\r\n\0b")
+    assert event.encode() == b"id: ab\r\ndata: foo\r\n\r\n"
 
 
 @pytest.mark.parametrize(
