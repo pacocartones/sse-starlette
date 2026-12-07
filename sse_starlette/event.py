@@ -36,8 +36,9 @@ class ServerSentEvent:
                 buffer.write(f": {chunk}{self._sep}")
 
         if self.id is not None:
-            # Clean newlines in the event id
-            buffer.write("id: " + self._LINE_SEP_EXPR.sub("", self.id) + self._sep)
+            # Clean newlines and NUL in the event id: a client ignores an id with NUL
+            event_id = self._LINE_SEP_EXPR.sub("", self.id).replace("\0", "")
+            buffer.write("id: " + event_id + self._sep)
 
         if self.event is not None:
             # Clean newlines in the event name
